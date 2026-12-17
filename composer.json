@@ -1,0 +1,52 @@
+{
+    "name": "gordeevpro/filament-panel-locale",
+    "description": "Filament panel language switcher.",
+    "keywords": [
+        "laravel",
+        "filament",
+        "filamentphp",
+        "locale",
+        "language-switcher",
+        "i18n"
+    ],
+    "homepage": "https://github.com/gordeevpro/filament-panel-locale",
+    "type": "library",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "Gordeev.Pro",
+            "email": "hello@gordeev.pro",
+            "homepage": "https://gordeev.pro",
+            "role": "Top-Tier Laravel, Livewire & Filament Engineering & Design Studio \u2014 High-Load Architecture, Rust, Redis, Bespoke Signature UI/UX Design, Tailwind CSS, Alpine.js & Production-Grade Open-Source Packages"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/gordeevpro/filament-panel-locale/issues",
+        "source": "https://github.com/gordeevpro/filament-panel-locale"
+    },
+    "funding": [
+        {
+            "type": "custom",
+            "url": "https://boosty.to/gordeevpro"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.0",
+        "filament/filament": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GordeevPro\\StarterKit\\Http\\": "src/Http/",
+            "GordeevPro\\StarterKit\\Locales\\": "src/Locales/",
+            "GordeevPro\\StarterKit\\Filament\\": "src/Filament/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "GordeevPro\\StarterKit\\Locales\\LocaleServiceProvider"
+            ]
+        }
+    }
+}
