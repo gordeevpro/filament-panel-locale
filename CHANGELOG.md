@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Hardened GitHub Actions workflows, updated `actions/checkout` to `v7.0.1`, updated cover image, and switched `release.yml` to read notes from `CHANGELOG.md`.
 
+### Fixed
+
+- Teleported the panel locale dropdown out of the topbar `overflow-x-clip` container and bound submit items to the form via an explicit `id`/`form` attribute.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

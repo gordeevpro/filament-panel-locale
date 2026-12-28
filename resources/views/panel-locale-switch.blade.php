@@ -2,12 +2,13 @@
     $current = app()->getLocale();
     $formId = $formId ?? null;
     $tag = $formId ? 'div' : 'form';
+    $resolvedFormId = $formId ?: 'panel-locale-form-' . \Illuminate\Support\Str::random(8);
 @endphp
-<{{ $tag }} @unless($formId) method="POST" action="{{ filament()->getCurrentOrDefaultPanel()->route('starter-kit.panel-locale') }}" @endunless class="{{ $class ?? '' }}" data-locale-switch="panel">
+<{{ $tag }} @unless($formId) id="{{ $resolvedFormId }}" method="POST" action="{{ filament()->getCurrentOrDefaultPanel()->route('starter-kit.panel-locale') }}" @endunless class="{{ $class ?? '' }}" data-locale-switch="panel">
     @unless($formId)
         @csrf
     @endunless
-    <x-filament::dropdown :placement="$placement ?? 'bottom-end'" width="fi-locale-menu" shift>
+    <x-filament::dropdown :placement="$placement ?? 'bottom-end'" width="fi-locale-menu" shift teleport>
         <x-slot name="trigger">
             <x-filament::button
                 type="button"
@@ -27,7 +28,7 @@
                     type="submit"
                     name="locale"
                     :value="$code"
-                    :form="$formId"
+                    :form="$resolvedFormId"
                     :color="$code === $current ? 'primary' : 'gray'"
                     :lang="\GordeevPro\StarterKit\Locales\Locales::htmlLang($code)"
                     :aria-current="$code === $current ? 'true' : null"
